@@ -1,0 +1,27 @@
+server:
+  port: 8083
+
+spring:
+  application:
+    name: digital-wallet-transaction-system
+  cache:
+    type: simple
+
+wallet:
+  jwt:
+    # Demo-only secret. In production this comes from AWS Secrets Manager / Parameter
+    # Store, never a config file - see deploy/production-notes.md.
+    secret: "demo-only-change-me-vertexhire-digital-wallet-signing-secret-32b"
+    expiration-minutes: 60
+  encryption:
+    # Demo-only AES key (32 bytes for AES-256), base64-encoded. Same rule: real key
+    # management belongs in Secrets Manager / KMS, never a config file.
+    aes-key-base64: "kZ8fN2xQvL7mR4tY6uW9cB1dE3gH5jK0nP2sV4wX8yA="
+  cache:
+    simulated-db-latency-ms: 250
+  cors:
+    allowed-origins: http://localhost:5176
+
+logging:
+  level:
+    com.vertexhire.wallet: INFO
